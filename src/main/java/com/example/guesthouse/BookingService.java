@@ -39,7 +39,7 @@ public class BookingService {
         b.devoteeName = req.devoteeName().trim();
         b.phone = req.phone();
         b.rooms = req.rooms();
-        return BookingView.of(bookings.save(b));
+        return BookingView.of(bookings.saveAndFlush(b));
     }
 
     @Transactional(readOnly = true)
